@@ -1,0 +1,21 @@
+{
+  "surface_id": "streamasic-smoke-proxy-surface",
+  "notes": [
+    "This sample manifest is smoke-only and does not satisfy the full N3DV plus Meet Room comparison contract.",
+    "Use evaluation_target_matrix.json to track the paper-facing target package, current blockers, and execution order.",
+    "Each accepted scene must pass scene trust and PSNR/SSIM/LPIPS quality gates before it can count as paper-facing evidence."
+  ],
+  "entries": [
+    {
+      "label": "flame-steak-suite-proxy",
+      "scene": "../../../baselines/imported/3DGStream/test/flame_steak_suite",
+      "frames": 0,
+      "tile_size": 16,
+      "dataset_family": "N3DV",
+      "coverage_role": "proxy_smoke",
+      "evidence_tier": "smoke_only",
+      "paper_eligible": false,
+      "blocked_if_promoted": "full comparison contract requires scene-distinct N3DV evidence plus Meet Room"
+    }
+  ]
+}

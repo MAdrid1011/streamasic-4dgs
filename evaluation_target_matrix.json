@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "goal": "Close the final required H100 row `cut_roasted_beef` and summarize the active five-scene package under the revised event-driven STRIDE-like evaluator rather than the older fixed-coefficient estimator.",
+  "comparison_contract": {
+    "baseline_id": "3dgstream",
+    "required_dataset_families": [
+      "N3DV",
+      "Meet Room"
+    ],
+    "simulator_pipeline": [
+      "workload_trace.py",
+      "evaluate.py:event_driven_stride_like"
+    ],
+    "quality_gate_metrics": [
+      "psnr",
+      "ssim",
+      "lpips"
+    ]
+  },
+  "method_status": {
+    "previous_evaluator_status": "downgraded_to_provisional",
+    "current_evaluator_status": "local_smoke_passed",
+    "smoke_summary": {
+      "n3dv_streamasic_full_speedup_approx": 2.44,
+      "n3dv_streamasic_full_energy_reduction_approx": 2.37,
+      "meet_room_streamasic_full_speedup_approx": 2.21,
+      "meet_room_streamasic_full_energy_reduction_approx": 1.95
+    },
+    "note": "The revised evaluator is event-driven and more scene-sensitive, but it still uses per-frame trace summaries rather than true cycle-by-cycle RTL logs."
+  },
+  "quality_gate": {
+    "required_metrics": [
+      "psnr",
+      "ssim",
+      "lpips"
+    ],
+    "max_relative_loss": 0.001,
+    "blocking": true
+  },
+  "local_preflight": {
+    "trusted_rows_ready_locally": [
+      "meetroom_discussion_h100_real_smoke",
+      "meetroom_trimming_h100_real_smoke",
+      "flame_steak_h100_real_smoke",
+      "cook_spinach_h100_real_smoke"
+    ],
+    "current_blocker": "the only remaining package blocker is launching `cut_roasted_beef` on H100 and folding it into the revised evaluation method"
+  },
+  "execution_order": [
+    {
+      "step": 1,
+      "target_id": "n3dv_cut_roasted_beef_full",
+      "reason": "This is the only remaining required scene in the active five-scene package, and it must close under the revised evaluator before the package can be treated as complete."
+    },
+    {
+      "step": 2,
+      "target_id": "n3dv_sear_steak_reserve",
+      "reason": "Use only if `cut_roasted_beef` blocks on irreparable raw-scene or quality issues."
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "meet_room_discussion_scene",
+      "dataset_family": "Meet Room",
+      "scene_name": "discussion",
+      "coverage_role": "active_meet_room_anchor",
+      "current_status": "trusted_h100_trace_eval_complete",
+      "paper_eligible": true,
+      "simulator_status": "revised_local_smoke_complete",
+      "quality_status": "passed",
+      "blocking_reasons": [],
+      "next_action": "retain in the active package and keep using it as one revised-evaluator verification row"
+    },
+    {
+      "target_id": "meet_room_trimming_scene",
+      "dataset_family": "Meet Room",
+      "scene_name": "trimming",
+      "coverage_role": "active_meet_room_second_row",
+      "current_status": "trusted_h100_trace_eval_complete",
+      "paper_eligible": true,
+      "simulator_status": "revised_local_smoke_complete",
+      "quality_status": "passed",
+      "blocking_reasons": [],
+      "next_action": "retain in the active package and keep using it as one revised-evaluator verification row"
+    },
+    {
+      "target_id": "n3dv_flame_steak_full",
+      "dataset_family": "N3DV",
+      "scene_name": "flame_steak",
+      "coverage_role": "active_n3dv_row",
+      "current_status": "trusted_h100_trace_eval_complete",
+      "paper_eligible": true,
+      "simulator_status": "revised_local_smoke_complete",
+      "quality_status": "passed",
+      "blocking_reasons": [],
+      "next_action": "retain in the active package and keep using it as one revised-evaluator verification row"
+    },
+    {
+      "target_id": "n3dv_cook_spinach_full",
+      "dataset_family": "N3DV",
+      "scene_name": "cook_spinach",
+      "coverage_role": "active_n3dv_row",
+      "current_status": "trusted_h100_trace_eval_complete",
+      "paper_eligible": true,
+      "simulator_status": "revised_local_smoke_complete",
+      "quality_status": "passed",
+      "blocking_reasons": [],
+      "next_action": "retain in the active package and keep using it as one revised-evaluator verification row"
+    },
+    {
+      "target_id": "n3dv_cut_roasted_beef_full",
+      "dataset_family": "N3DV",
+      "scene_name": "cut_roasted_beef",
+      "coverage_role": "final_required_row",
+      "current_status": "raw_scene_pending_h100_closure",
+      "paper_eligible": false,
+      "simulator_status": "not_started",
+      "quality_status": "not_started",
+      "blocking_reasons": [
+        "requires H100 metadata -> init -> prepare -> quality sidecar -> trace -> eval under the revised method"
+      ],
+      "next_action": "launch immediately on H100 using the per-scene runbook and write back the resulting trusted row"
+    },
+    {
+      "target_id": "n3dv_sear_steak_reserve",
+      "dataset_family": "N3DV",
+      "scene_name": "sear_steak",
+      "coverage_role": "reserve_row",
+      "current_status": "reserve_only",
+      "paper_eligible": false,
+      "simulator_status": "not_started",
+      "quality_status": "not_started",
+      "blocking_reasons": [],
+      "next_action": "use only if the final required row blocks"
+    },
+    {
+      "target_id": "n3dv_coffee_martini_anchor",
+      "dataset_family": "N3DV",
+      "scene_name": "coffee_martini",
+      "coverage_role": "legacy_anchor_not_counted_in_active_five_scene_package",
+      "current_status": "trusted_h100_smoke_available",
+      "paper_eligible": false,
+      "simulator_status": "not_in_active_five_scene_package",
+      "quality_status": "passed",
+      "blocking_reasons": [],
+      "next_action": "retain only as auxiliary historical context unless the active five-scene package later needs an alternate N3DV row"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "hardware": {
+    "baseline_bytes_per_cycle": 96.0,
+    "baseline_tiles_per_cycle": 2.0,
+    "baseline_pixels_per_cycle": 128.0,
+    "baseline_update_math_bytes_per_cycle": 32.0,
+    "dram_energy_pj_per_byte": 15.0,
+    "tile_scheduler_energy_pj_per_tile": 2.0,
+    "pixel_compute_energy_pj_per_pixel": 0.08,
+    "update_launch_energy_pj": 1200.0,
+    "render_launch_energy_pj": 2400.0,
+    "stage_barrier_energy_pj": 16000.0,
+    "frame_barrier_energy_pj": 32000.0,
+    "densify_event_energy_pj": 20000.0
+  },
+  "simulation": {
+    "update_launch_cycles": 24.0,
+    "render_launch_cycles": 32.0,
+    "warmstart_launch_cycles": 256.0,
+    "reload_launch_cycles": 128.0,
+    "stage_barrier_cycles": 192.0,
+    "frame_barrier_cycles": 256.0,
+    "densify_launch_cycles": 96.0,
+    "densify_state_growth_per_event": 0.0005,
+    "densify_delta_growth_coupling": 0.65,
+    "max_state_growth_scale": 1.8,
+    "active_state_bytes_per_pixel": 1.5
+  },
+  "scene_gate": {
+    "require_trusted_scene_identity": true
+  },
+  "quality_gate": {
+    "required_metrics": [
+      "psnr",
+      "ssim",
+      "lpips"
+    ],
+    "max_relative_loss": 0.001,
+    "block_on_missing": true,
+    "block_on_violation": true
+  },
+  "variants": [
+    {
+      "name": "baseline",
+      "innovation_focus": "software baseline upper bound",
+      "temporal_delta_compression": 1.0,
+      "update_fusion_overlap": 0.0,
+      "state_compression": 1.0,
+      "contribution_filter_ratio": 1.0,
+      "reuse_ratio": 1.0,
+      "memory_bandwidth_scale": 1.0,
+      "render_parallel_speedup": 1.0
+    },
+    {
+      "name": "temporal_fusion_only",
+      "innovation_focus": "online update fusion",
+      "temporal_delta_compression": 1.0,
+      "update_fusion_overlap": 0.35,
+      "state_compression": 1.0,
+      "contribution_filter_ratio": 1.0,
+      "reuse_ratio": 1.0,
+      "memory_bandwidth_scale": 1.2,
+      "render_parallel_speedup": 1.0
+    },
+    {
+      "name": "compressed_state_only",
+      "innovation_focus": "temporal state hierarchy",
+      "temporal_delta_compression": 0.55,
+      "update_fusion_overlap": 0.0,
+      "state_compression": 0.55,
+      "contribution_filter_ratio": 1.0,
+      "reuse_ratio": 1.0,
+      "memory_bandwidth_scale": 1.5,
+      "render_parallel_speedup": 1.0
+    },
+    {
+      "name": "contribution_render_only",
+      "innovation_focus": "contribution-aware rendering",
+      "temporal_delta_compression": 1.0,
+      "update_fusion_overlap": 0.0,
+      "state_compression": 1.0,
+      "contribution_filter_ratio": 0.42,
+      "reuse_ratio": 0.65,
+      "memory_bandwidth_scale": 1.8,
+      "render_parallel_speedup": 2.0
+    },
+    {
+      "name": "streamasic_full",
+      "innovation_focus": "fused update + compressed state + contribution-aware render",
+      "temporal_delta_compression": 0.55,
+      "update_fusion_overlap": 0.35,
+      "state_compression": 0.55,
+      "contribution_filter_ratio": 0.42,
+      "reuse_ratio": 0.65,
+      "memory_bandwidth_scale": 3.0,
+      "render_parallel_speedup": 4.0
+    }
+  ]
+}

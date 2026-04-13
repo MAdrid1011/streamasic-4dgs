@@ -1,0 +1,12 @@
+name: ds-streamasic-h100
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pillow
+  - imageio
+  - imageio-ffmpeg
+  - ffmpeg
